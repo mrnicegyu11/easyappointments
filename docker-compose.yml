@@ -29,6 +29,16 @@ services:
     ports:
       - '3306:3306'
 
+  postgres:
+    image: 'postgres'
+    environment:
+      - POSTGRES_DATABASE=easyappointments
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - '5432:6532'
+
+
   phpmyadmin:
     image: 'phpmyadmin:5.2.1'
     ports:
