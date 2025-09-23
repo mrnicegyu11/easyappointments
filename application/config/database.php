@@ -49,10 +49,11 @@
 $active_group = 'default';
 $query_builder = TRUE;
 
-// $db['default']['hostname'] = Config::DB_HOST;
-// $db['default']['username'] = Config::DB_USERNAME;
-// $db['default']['password'] = Config::DB_PASSWORD;
-// $db['default']['database'] = Config::DB_NAME;
+$db['default']['hostname'] = getenv('DB_HOST') ?: 'localhost';
+$db['default']['username'] = getenv('DB_USERNAME') ?: 'postgres';
+$db['default']['password'] = getenv('DB_PASSWORD') ?: 'postgres';
+$db['default']['port'] = getenv('DB_PORT') ?: '5432';
+$db['default']['database'] = getenv('DB_NAME') ?: 'easyappointments';
 $db['default']['dbdriver'] = 'postgre';
 $db['default']['dbprefix'] = 'ea_';
 $db['default']['pconnect'] = FALSE;
@@ -64,7 +65,6 @@ $db['default']['dbcollat'] = '';
 $db['default']['swap_pre'] = '';
 $db['default']['autoinit'] = TRUE;
 $db['default']['stricton'] = FALSE;
-$db['default']['dsn'] = 'pgsql:host=localhost;port=5432;dbname=database_name';
 
 /* End of file database.php */
 /* Location: ./application/config/database.php */

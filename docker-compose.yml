@@ -28,16 +28,34 @@ services:
       - MYSQL_PASSWORD=password
     ports:
       - '3306:3306'
-
-  postgres:
-    image: 'postgres'
+  easyappointments:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: easyappointments_app
+    restart: unless-stopped
+    ports:
+      - "8080:80"
     environment:
-      - POSTGRES_DATABASE=easyappointments
+      - BASE_URL=http://localhost:8080
+      - DEBUG_MODE=true
+      - DB_HOST=postgres
+      - DB_NAME=easyappointments
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=postgres
+    networks:
+      - easyappointments_network
+  
+  postgres:
+    image: postgres:17
+    environment:
+      - POSTGRES_DB=easyappointments
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
     ports:
-      - '5432:6532'
-
+      - '5432:5432'
+    networks:
+      - easyappointments_network
 
   phpmyadmin:
     image: 'phpmyadmin:5.2.1'
@@ -104,3 +122,17 @@ services:
     depends_on:
       - openldap
 
+  adminer:
+    image: adminer:4.8.1
+    init: true
+    ports:
+      - "8081:8080"
+    networks:
+      - easyappointments_network
+    environment:
+      - ADMINER_DESIGN=nette
+      - ADMINER_PLUGINS=json-column
+
+networks:
+  easyappointments_network:
+    driver: bridge
